@@ -9,15 +9,15 @@
 <title>Bolo English</title>
 <style>
 :root{
-  --bg:#FAF7F2; --card:#FFFFFF; --ink:#2A2724; --quiet:#6E6860; --line:#E4DED5;
-  --accent:#0E7C7B; --accent-soft:#E2F1F0; --ok:#2E7D32; --ok-soft:#E6F3E7;
-  --bad:#C0392B; --bad-soft:#FBE9E7; --warn:#B26A00; --warn-soft:#FFF3E0;
+  --bg:#F6F4FA; --card:#FFFFFF; --ink:#322D45; --quiet:#736D86; --line:#E4DFEF; --top:#ECE8F6;
+  --accent:#7B6BB0; --accent-soft:#ECE8F6; --on-accent:#FFFFFF; --ok:#2E6A42; --ok-soft:#DFF0E4;
+  --bad:#8C3848; --bad-soft:#F7E0E4; --warn:#86591A; --warn-soft:#FBEDD6;
   --radius:14px; --base:18px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#1C1B19; --card:#272522; --ink:#F1ECE5; --quiet:#ADA59B; --line:#3A3733;
-    --accent:#4FB8B6; --accent-soft:#1F3534; --ok:#7CC981; --ok-soft:#1F3221;
-    --bad:#F08A7E; --bad-soft:#3A2220; --warn:#F2B35B; --warn-soft:#3A2D18; }
+  :root{ --bg:#1D1B24; --card:#26232F; --ink:#EEEAF6; --quiet:#ABA4BD; --line:#3A3648; --top:#2B2738;
+    --accent:#B3A6E6; --accent-soft:#353049; --on-accent:#1D1B24; --ok:#8FD3A3; --ok-soft:#203127;
+    --bad:#F0A3B1; --bad-soft:#3B2329; --warn:#F0C27D; --warn-soft:#3A2F1C; }
 }
 *{box-sizing:border-box}
 html{font-size:var(--base);-webkit-text-size-adjust:100%}
@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Bl
 button{font:inherit;color:inherit}
 .gu{font-family:"Gujarati Sangam MN","Noto Sans Gujarati","Shruti",-apple-system,sans-serif;color:var(--quiet)}
 .app{min-height:100vh;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;padding:calc(env(safe-area-inset-top) + .5rem) max(1rem,env(safe-area-inset-right)) .5rem max(1rem,env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;padding:calc(env(safe-area-inset-top) + .5rem) max(1rem,env(safe-area-inset-right)) .5rem max(1rem,env(safe-area-inset-left));background:var(--top);border-bottom:1px solid var(--line)}
 .top .title{flex:1;font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .body{flex:1;display:flex;min-height:0}
 .side{display:none;width:250px;flex:none;border-right:1px solid var(--line);padding:1rem .75rem;overflow-y:auto}
@@ -58,7 +58,7 @@ p{margin:.4rem 0}
 @media (min-width:700px){ .grid2{grid-template-columns:1fr 1fr} .grid3{grid-template-columns:1fr 1fr 1fr} }
 .grid3{display:grid;gap:.75rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:1rem;cursor:pointer}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .btn.soft{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
 .btn.small{min-height:40px;padding:.35rem .8rem;font-size:.9rem}
 .btn.block{width:100%}
@@ -86,7 +86,7 @@ p{margin:.4rem 0}
 .speak .result{grid-area:result}
 .mic{width:128px;height:128px;border-radius:50%;border:3px solid var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:1.05rem;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mic small{font-weight:400;font-size:.85rem}
-.mic.live{background:var(--accent);color:#fff;transform:scale(1.06);transition:transform .12s}
+.mic.live{background:var(--accent);color:var(--on-accent);transform:scale(1.06);transition:transform .12s}
 .result{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-height:120px}
 .words{font-size:1.25rem;font-weight:700;line-height:1.6}
 .w-ok{color:var(--ok)}
@@ -139,6 +139,10 @@ table.log td,table.log th{border-bottom:1px solid var(--line);padding:.4rem;text
 .sbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--accent);border-radius:5px}
 .gubtn{margin-top:.25rem}
+
+.focusw{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:.6rem .8rem;margin-top:.4rem}
+.focusw .fw{font-size:1.45rem;font-weight:700;color:var(--ink)}
+.focusw .gu{font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -1153,6 +1157,349 @@ rp:["Meena","f","Tell Meena your funny story about the monkey at the market, par
 ["Ha ha! What an adventure!","કહો: હા! આ દિવસ હું ક્યારેય નહીં ભૂલું.","Yes! I will never forget this day.",["yes i will never forget this day","i will never forget this day","yes it was so funny","yes everyone laughed","yes what an adventure","it was so funny"]]],
 "That's the best story I've heard all week!"]});
 
+/* Accent workshop banks: [word, Gujarati, short sentence, sentence in Gujarati]. Tone: [question, Gujarati]. */
+const CLINIC_BANK={
+v:[
+["very","ખૂબ","It is very hot today.","આજે ખૂબ ગરમી છે."],
+["vegetables","શાકભાજી","I buy fresh vegetables.","હું તાજાં શાકભાજી ખરીદું છું."],
+["van","વાન","The van is here.","વાન આવી ગઈ છે."],
+["five","પાંચ","Give me five tomatoes.","મને પાંચ ટામેટાં આપો."],
+["seven","સાત","We eat dinner at seven.","અમે સાત વાગ્યે જમીએ છીએ."],
+["village","ગામ","My village is small.","મારું ગામ નાનું છે."],
+["love","પ્રેમ","I love my family.","હું મારા કુટુંબને પ્રેમ કરું છું."],
+["visit","મળવા જવું","Please visit us soon.","જલદી અમને મળવા આવજો."],
+["voice","અવાજ","She has a sweet voice.","એનો અવાજ મીઠો છે."],
+["video","વિડિયો","Send me the video.","મને વિડિયો મોકલો."],
+["over","પૂરું","The film is over.","ફિલ્મ પૂરી થઈ."],
+["evening","સાંજ","See you in the evening.","સાંજે મળીએ."],
+["give","આપવું","Give me the bag.","મને થેલી આપો."],
+["have","પાસે હોવું","I have two sons.","મારે બે દીકરા છે."],
+["save","બચાવવું","Save some food for him.","એના માટે થોડું જમવાનું રાખજો."],
+["travel","પ્રવાસ","We travel by train.","અમે ટ્રેનથી પ્રવાસ કરીએ છીએ."],
+["vase","ફૂલદાની","Put the flowers in the vase.","ફૂલો ફૂલદાનીમાં મૂકો."],
+["van driver","વાનનો ડ્રાઇવર","The van driver is late.","વાનનો ડ્રાઇવર મોડો છે."],
+["vitamins","વિટામિન","Fruit has many vitamins.","ફળમાં ઘણાં વિટામિન હોય છે."],
+["valley","ખીણ","The valley is green.","ખીણ લીલીછમ છે."],
+["oven","ઓવન","The cake is in the oven.","કેક ઓવનમાં છે."],
+["silver","ચાંદી","This is a silver ring.","આ ચાંદીની વીંટી છે."],
+["November","નવેમ્બર","Diwali is in November.","દિવાળી નવેમ્બરમાં છે."],
+["vote","મત","I vote every year.","હું દર વર્ષે મત આપું છું."],
+["view","દૃશ્ય","The view is lovely.","દૃશ્ય સુંદર છે."],
+["never","ક્યારેય નહીં","I never drink coffee.","હું ક્યારેય કૉફી નથી પીતી."],
+["move","ખસેડવું","Please move the chair.","મહેરબાની કરીને ખુરશી ખસેડો."],
+["vest","બંડી","He wears a warm vest.","તે ગરમ બંડી પહેરે છે."],
+["clever","હોશિયાર","She is a clever girl.","તે હોશિયાર છોકરી છે."],
+["every","દરેક","I walk every morning.","હું દરરોજ સવારે ચાલું છું."]],
+w:[
+["water","પાણી","Please give me some water.","મહેરબાની કરીને થોડું પાણી આપો."],
+["window","બારી","Open the window.","બારી ખોલો."],
+["walk","ચાલવું","Let's go for a walk.","ચાલો, ફરવા જઈએ."],
+["wake up","જાગવું","I wake up at six.","હું છ વાગ્યે જાગું છું."],
+["west","પશ્ચિમ","The sun sets in the west.","સૂરજ પશ્ચિમમાં આથમે છે."],
+["wedding","લગ્ન","The wedding is in May.","લગ્ન મે મહિનામાં છે."],
+["winter","શિયાળો","I like winter mornings.","મને શિયાળાની સવાર ગમે છે."],
+["wash","ધોવું","Wash your hands.","તમારા હાથ ધુઓ."],
+["week","અઠવાડિયું","See you next week.","આવતા અઠવાડિયે મળીએ."],
+["work","કામ","My son is at work.","મારો દીકરો કામ પર છે."],
+["wait","રાહ જોવી","Please wait a minute.","એક મિનિટ રાહ જુઓ."],
+["warm","હૂંફાળું","Drink warm water.","હૂંફાળું પાણી પીઓ."],
+["watch","જોવું","We watch the news.","અમે સમાચાર જોઈએ છીએ."],
+["wife","પત્ની","This is my brother's wife.","આ મારા ભાઈની પત્ની છે."],
+["woman","સ્ત્રી","She is a kind woman.","તે માયાળુ સ્ત્રી છે."],
+["word","શબ્દ","Say one word at a time.","એક વખતે એક શબ્દ બોલો."],
+["way","રસ્તો","This is the way home.","આ ઘરનો રસ્તો છે."],
+["well","સારું","I am feeling well.","મને સારું લાગે છે."],
+["wet","ભીનું","The floor is wet.","જમીન ભીની છે."],
+["wall","દીવાલ","Hang the photo on the wall.","ફોટો દીવાલ પર લટકાવો."],
+["weather","હવામાન","The weather is nice.","હવામાન સરસ છે."],
+["wheat","ઘઉં","We buy wheat flour.","અમે ઘઉંનો લોટ ખરીદીએ છીએ."],
+["white","સફેદ","I like white flowers.","મને સફેદ ફૂલો ગમે છે."],
+["why","શા માટે","Why are you late?","તમે કેમ મોડા છો?"],
+["when","ક્યારે","When is the train?","ટ્રેન ક્યારે છે?"],
+["where","ક્યાં","Where is my phone?","મારો ફોન ક્યાં છે?"],
+["what","શું","What is your name?","તમારું નામ શું છે?"],
+["which","કયું","Which one do you want?","તમને કયું જોઈએ છે?"],
+["swim","તરવું","The children swim on Sunday.","બાળકો રવિવારે તરે છે."],
+["sweet","મીઠું","These mangoes are sweet.","આ કેરીઓ મીઠી છે."]],
+z:[
+["zero","શૂન્ય","Dial zero for help.","મદદ માટે શૂન્ય દબાવો."],
+["zoo","પ્રાણીસંગ્રહાલય","Let's go to the zoo.","ચાલો પ્રાણીસંગ્રહાલય જઈએ."],
+["zip","ઝિપ","Close the zip of the bag.","થેલીની ઝિપ બંધ કરો."],
+["busy","વ્યસ્ત","I am busy today.","આજે હું વ્યસ્ત છું."],
+["easy","સહેલું","This recipe is easy.","આ વાનગી સહેલી છે."],
+["size","માપ","What size do you need?","તમને કયું માપ જોઈએ છે?"],
+["season","ઋતુ","Mango season is here.","કેરીની ઋતુ આવી ગઈ."],
+["reason","કારણ","Tell me the reason.","મને કારણ કહો."],
+["prize","ઇનામ","She won a prize.","એણે ઇનામ જીત્યું."],
+["rise","ઊગવું","Prices rise every year.","કિંમતો દર વર્ષે વધે છે."],
+["lazy","આળસુ","Don't be lazy.","આળસ ન કરો."],
+["cousin","પિતરાઈ","My cousin lives in Pune.","મારો પિતરાઈ પુણેમાં રહે છે."],
+["music","સંગીત","I like old music.","મને જૂનું સંગીત ગમે છે."],
+["noise","ઘોંઘાટ","There is too much noise.","બહુ ઘોંઘાટ છે."],
+["nose","નાક","My nose is cold.","મારું નાક ઠંડું છે."],
+["roses","ગુલાબ","These roses are red.","આ ગુલાબ લાલ છે."],
+["shoes","જૂતાં","Take off your shoes.","જૂતાં ઉતારો."],
+["choose","પસંદ કરવું","Choose a colour.","એક રંગ પસંદ કરો."],
+["close","બંધ કરવું","Please close the door.","મહેરબાની કરીને દરવાજો બંધ કરો."],
+["these","આ બધાં","These are my keys.","આ મારી ચાવીઓ છે."],
+["those","પેલાં","Those are your bags.","પેલી તમારી થેલીઓ છે."],
+["eyes","આંખો","Close your eyes.","આંખો બંધ કરો."],
+["days","દિવસો","Two days are left.","બે દિવસ બાકી છે."],
+["is","છે","Dinner is ready.","જમવાનું તૈયાર છે."],
+["was","હતું","It was a good day.","એ સારો દિવસ હતો."],
+["has","પાસે છે","She has a new phone.","એની પાસે નવો ફોન છે."],
+["his","તેનું","This is his car.","આ એની ગાડી છે."],
+["please","મહેરબાની કરીને","Please sit down.","મહેરબાની કરીને બેસો."],
+["amazing","અદ્ભુત","The food was amazing.","ભોજન અદ્ભુત હતું."],
+["puzzle","કોયડો","Let's do a puzzle.","ચાલો કોયડો ઉકેલીએ."]],
+th:[
+["thank you","આભાર","Thank you very much.","ખૂબ ખૂબ આભાર."],
+["three","ત્રણ","I have three grandchildren.","મારે ત્રણ પૌત્ર-પૌત્રી છે."],
+["think","વિચારવું","I think it will rain.","મને લાગે છે વરસાદ પડશે."],
+["thin","પાતળું","Cut it into thin pieces.","એના પાતળા ટુકડા કરો."],
+["thick","જાડું","The dal is too thick.","દાળ બહુ જાડી છે."],
+["third","ત્રીજું","We live on the third floor.","અમે ત્રીજા માળે રહીએ છીએ."],
+["thirty","ત્રીસ","It costs thirty rupees.","એ ત્રીસ રૂપિયાનું છે."],
+["Thursday","ગુરુવાર","I fast on Thursday.","હું ગુરુવારે ઉપવાસ કરું છું."],
+["throat","ગળું","My throat is sore.","મારું ગળું દુખે છે."],
+["thing","વસ્તુ","Pack every thing tonight.","આજે રાત્રે બધી વસ્તુઓ પૅક કરો."],
+["tooth","દાંત","My tooth hurts.","મારો દાંત દુખે છે."],
+["mouth","મોં","Open your mouth.","મોં ખોલો."],
+["both","બંને","Both are good.","બંને સારાં છે."],
+["health","આરોગ્ય","Health is wealth.","આરોગ્ય એ જ સંપત્તિ."],
+["month","મહિનો","See you next month.","આવતા મહિને મળીએ."],
+["birthday","જન્મદિવસ","Today is my birthday.","આજે મારો જન્મદિવસ છે."],
+["bath","સ્નાન","The baby needs a bath.","બાળકને નવડાવવું છે."],
+["the","(નામ પહેલાં)","Open the door.","દરવાજો ખોલો."],
+["this","આ","This is my house.","આ મારું ઘર છે."],
+["that","તે","That is a good idea.","એ સારો વિચાર છે."],
+["they","તેઓ","They are my neighbours.","તેઓ મારા પડોશી છે."],
+["there","ત્યાં","Put it there.","એ ત્યાં મૂકો."],
+["then","પછી","Wash it, then cut it.","ધોઈને પછી કાપો."],
+["mother","માતા","My mother lives with us.","મારી માતા અમારી સાથે રહે છે."],
+["father","પિતા","My father was a teacher.","મારા પિતા શિક્ષક હતા."],
+["brother","ભાઈ","My brother lives in Surat.","મારો ભાઈ સુરતમાં રહે છે."],
+["weather","હવામાન","The weather is cold.","હવામાન ઠંડું છે."],
+["together","સાથે","Let's eat together.","ચાલો સાથે જમીએ."],
+["with","સાથે","Come with me.","મારી સાથે આવો."],
+["clothes","કપડાં","Fold the clothes.","કપડાં ગડી કરો."]],
+s:[
+["school","શાળા","The school is near.","શાળા નજીક છે."],
+["station","સ્ટેશન","Take me to the station.","મને સ્ટેશન લઈ જાઓ."],
+["speak","બોલવું","Please speak slowly.","મહેરબાની કરીને ધીમે બોલો."],
+["small","નાનું","I want a small cup.","મને નાનો કપ જોઈએ છે."],
+["street","શેરી","Our street is quiet.","અમારી શેરી શાંત છે."],
+["stop","અટકવું","Stop here, please.","અહીં રોકો."],
+["spicy","તીખું","This is too spicy.","આ બહુ તીખું છે."],
+["sleep","ઊંઘ","I sleep at ten.","હું દસ વાગ્યે સૂઉં છું."],
+["spoon","ચમચી","Give me a spoon.","મને એક ચમચી આપો."],
+["stairs","દાદર","Take the stairs.","દાદર વાપરો."],
+["star","તારો","Look at that star.","પેલો તારો જુઓ."],
+["steel","સ્ટીલ","This is a steel plate.","આ સ્ટીલની થાળી છે."],
+["store","દુકાન","The store opens at nine.","દુકાન નવ વાગ્યે ખૂલે છે."],
+["story","વાર્તા","Tell me a story.","મને વાર્તા કહો."],
+["straight","સીધું","Go straight ahead.","સીધા આગળ જાઓ."],
+["stomach","પેટ","My stomach is upset.","મારું પેટ બગડ્યું છે."],
+["smile","સ્મિત","She has a sweet smile.","એનું સ્મિત મીઠું છે."],
+["smell","સુગંધ","I love the smell of rain.","મને વરસાદની સુગંધ ગમે છે."],
+["snack","નાસ્તો","Let's have a snack.","ચાલો નાસ્તો કરીએ."],
+["sweet","મીઠું","This tea is too sweet.","આ ચા બહુ ગળી છે."],
+["slowly","ધીમેથી","Walk slowly.","ધીમે ચાલો."],
+["sports","રમતગમત","He likes sports.","એને રમતગમત ગમે છે."],
+["special","ખાસ","Today is a special day.","આજે ખાસ દિવસ છે."],
+["spinach","પાલક","I am making spinach.","હું પાલક બનાવું છું."],
+["stamp","ટપાલ ટિકિટ","I need a stamp.","મને ટપાલ ટિકિટ જોઈએ છે."],
+["stay","રહેવું","Please stay for dinner.","જમવા રોકાઈ જાઓ."],
+["sky","આકાશ","The sky is blue.","આકાશ વાદળી છે."],
+["skin","ચામડી","My skin is dry.","મારી ચામડી સૂકી છે."],
+["screen","સ્ક્રીન","The screen is too dark.","સ્ક્રીન બહુ અંધારી છે."],
+["spring","વસંત","Flowers bloom in spring.","વસંતમાં ફૂલો ખીલે છે."]],
+vowel:[
+["ship","વહાણ","The ship is big.","વહાણ મોટું છે."],
+["sheep","ઘેટું","The sheep is white.","ઘેટું સફેદ છે."],
+["sit","બેસવું","Please sit here.","અહીં બેસો."],
+["seat","બેઠક","This seat is free.","આ બેઠક ખાલી છે."],
+["bad","ખરાબ","It was a bad day.","ખરાબ દિવસ હતો."],
+["bed","પલંગ","The bed is soft.","પલંગ નરમ છે."],
+["cat","બિલાડી","The cat is sleeping.","બિલાડી સૂતી છે."],
+["cut","કાપવું","Cut the onions.","ડુંગળી કાપો."],
+["full","ભરેલું","The bus is full.","બસ ભરેલી છે."],
+["fool","મૂર્ખ","Don't be a fool.","મૂર્ખ ન બનો."],
+["pen","પેન","Give me a pen.","મને પેન આપો."],
+["pan","તવી","Heat the pan.","તવી ગરમ કરો."],
+["hill","ટેકરી","The temple is on a hill.","મંદિર ટેકરી પર છે."],
+["heel","એડી","My heel hurts.","મારી એડી દુખે છે."],
+["fill","ભરવું","Fill the bottle.","બાટલી ભરો."],
+["feel","અનુભવવું","I feel happy.","મને આનંદ થાય છે."],
+["live","રહેવું","We live in Mumbai.","અમે મુંબઈમાં રહીએ છીએ."],
+["leave","નીકળવું","We leave at eight.","અમે આઠ વાગ્યે નીકળીએ છીએ."],
+["hat","ટોપી","Wear a hat in the sun.","તડકામાં ટોપી પહેરો."],
+["hot","ગરમ","The tea is hot.","ચા ગરમ છે."],
+["cap","ટોપી","Where is my cap?","મારી ટોપી ક્યાં છે?"],
+["cup","કપ","A cup of tea, please.","એક કપ ચા આપો."],
+["bag","થેલી","My bag is heavy.","મારી થેલી ભારે છે."],
+["bug","જીવડું","There is a bug on the wall.","દીવાલ પર જીવડું છે."],
+["pull","ખેંચવું","Pull the door.","દરવાજો ખેંચો."],
+["pool","તરણકુંડ","The pool is cold.","તરણકુંડ ઠંડો છે."],
+["good","સારું","The food is good.","ભોજન સારું છે."],
+["food","ખોરાક","I love Gujarati food.","મને ગુજરાતી ભોજન ગમે છે."],
+["work","કામ","I finished my work.","મેં મારું કામ પૂરું કર્યું."],
+["walk","ચાલવું","I walk in the park.","હું બગીચામાં ચાલું છું."]],
+fin:[
+["hand","હાથ","Hold my hand.","મારો હાથ પકડો."],
+["cold","ઠંડું","The water is cold.","પાણી ઠંડું છે."],
+["milk","દૂધ","Boil the milk.","દૂધ ઉકાળો."],
+["bread","બ્રેડ","Buy some bread.","થોડી બ્રેડ લાવો."],
+["fast","ઝડપી","The train is fast.","ટ્રેન ઝડપી છે."],
+["bag","થેલી","Where is my bag?","મારી થેલી ક્યાં છે?"],
+["help","મદદ","Can you help me?","મને મદદ કરશો?"],
+["went","ગયાં","We went to the market.","અમે બજારમાં ગયાં."],
+["friend","મિત્ર","She is my friend.","તે મારી મિત્ર છે."],
+["salt","મીઠું","Add a little salt.","થોડું મીઠું ઉમેરો."],
+["gold","સોનું","This is a gold chain.","આ સોનાની ચેન છે."],
+["card","કાર્ડ","Pay by card.","કાર્ડથી પૈસા ચૂકવો."],
+["road","રસ્તો","The road is wet.","રસ્તો ભીનો છે."],
+["food","ખોરાક","The food is ready.","જમવાનું તૈયાર છે."],
+["desk","ટેબલ","The book is on the desk.","ચોપડી ટેબલ પર છે."],
+["just","હમણાં જ","I just came home.","હું હમણાં જ ઘરે આવી."],
+["last","છેલ્લું","This is the last one.","આ છેલ્લું છે."],
+["next","આવતું","See you next week.","આવતા અઠવાડિયે મળીએ."],
+["want","જોઈએ","I want tea.","મને ચા જોઈએ છે."],
+["need","જરૂર","I need a doctor.","મને ડૉક્ટરની જરૂર છે."],
+["mind","મન","Never mind.","કંઈ વાંધો નહીં."],
+["kind","માયાળુ","You are very kind.","તમે ખૂબ માયાળુ છો."],
+["child","બાળક","The child is sleeping.","બાળક સૂતું છે."],
+["old","જૂનું","This house is old.","આ ઘર જૂનું છે."],
+["left","ડાબે","Turn left here.","અહીં ડાબે વળો."],
+["soft","નરમ","The roti is soft.","રોટલી નરમ છે."],
+["tank","ટાંકી","The tank is full.","ટાંકી ભરેલી છે."],
+["think","વિચારવું","I think so.","મને એવું લાગે છે."],
+["bank","બેંક","The bank is closed.","બેંક બંધ છે."],
+["ground","મેદાન","The children play on the ground.","બાળકો મેદાનમાં રમે છે."]],
+ed:[
+["walked","ચાલ્યાં","I walked to the temple.","હું ચાલીને મંદિરે ગઈ."],
+["cooked","રાંધ્યું","I cooked dal today.","આજે મેં દાળ બનાવી."],
+["cleaned","સાફ કર્યું","I cleaned the kitchen.","મેં રસોડું સાફ કર્યું."],
+["played","રમ્યાં","The children played outside.","બાળકો બહાર રમ્યાં."],
+["wanted","જોઈતું હતું","I wanted a red saree.","મને લાલ સાડી જોઈતી હતી."],
+["needed","જરૂર હતી","I needed some help.","મને થોડી મદદની જરૂર હતી."],
+["washed","ધોયું","I washed the clothes.","મેં કપડાં ધોયાં."],
+["called","ફોન કર્યો","My son called me.","મારા દીકરાએ મને ફોન કર્યો."],
+["watched","જોયું","We watched a film.","અમે ફિલ્મ જોઈ."],
+["helped","મદદ કરી","She helped me.","એણે મને મદદ કરી."],
+["looked","જોયું","I looked everywhere.","મેં બધે જોયું."],
+["asked","પૂછ્યું","I asked the way.","મેં રસ્તો પૂછ્યો."],
+["laughed","હસ્યાં","Everyone laughed.","બધાં હસ્યાં."],
+["finished","પૂરું કર્યું","I finished my work.","મેં મારું કામ પૂરું કર્યું."],
+["stopped","અટક્યું","The bus stopped.","બસ ઊભી રહી."],
+["jumped","કૂદ્યું","The cat jumped.","બિલાડી કૂદી."],
+["opened","ખોલ્યું","I opened the window.","મેં બારી ખોલી."],
+["closed","બંધ કર્યું","The shop closed early.","દુકાન વહેલી બંધ થઈ."],
+["lived","રહ્યાં","We lived in Surat.","અમે સુરતમાં રહ્યાં."],
+["moved","રહેવા ગયાં","We moved to Mumbai.","અમે મુંબઈ રહેવા આવ્યાં."],
+["ordered","મંગાવ્યું","I ordered groceries.","મેં કરિયાણું મંગાવ્યું."],
+["arrived","પહોંચ્યું","The guests arrived.","મહેમાનો આવી ગયા."],
+["enjoyed","મજા કરી","We enjoyed the party.","અમે પાર્ટીમાં મજા કરી."],
+["stayed","રોકાયાં","We stayed at home.","અમે ઘરે રહ્યાં."],
+["started","શરૂ થયું","It started raining.","વરસાદ શરૂ થયો."],
+["visited","મળવા ગયાં","We visited my sister.","અમે મારી બહેનને મળવા ગયાં."],
+["waited","રાહ જોઈ","I waited for you.","મેં તમારી રાહ જોઈ."],
+["invited","આમંત્રણ આપ્યું","They invited us.","એમણે અમને આમંત્રણ આપ્યું."],
+["decided","નક્કી કર્યું","We decided to go.","અમે જવાનું નક્કી કર્યું."],
+["painted","રંગ્યું","They painted the house.","એમણે ઘર રંગાવ્યું."]],
+stress:[
+["tomato","ટામેટું","Cut a tomato.","એક ટામેટું કાપો."],
+["banana","કેળું","I eat a banana daily.","હું રોજ કેળું ખાઉં છું."],
+["vegetable","શાકભાજી","Which vegetable is fresh?","કયું શાક તાજું છે?"],
+["comfortable","આરામદાયક","This chair is comfortable.","આ ખુરશી આરામદાયક છે."],
+["hotel","હોટલ","The hotel is near.","હોટલ નજીક છે."],
+["photograph","ફોટો","This is an old photograph.","આ જૂનો ફોટો છે."],
+["computer","કમ્પ્યુટર","My son uses a computer.","મારો દીકરો કમ્પ્યુટર વાપરે છે."],
+["important","મહત્ત્વનું","This is important.","આ મહત્ત્વનું છે."],
+["family","કુટુંબ","My family is big.","મારું કુટુંબ મોટું છે."],
+["medicine","દવા","Take your medicine.","તમારી દવા લો."],
+["hospital","હોસ્પિટલ","The hospital is open.","હોસ્પિટલ ખુલ્લી છે."],
+["restaurant","રેસ્ટોરન્ટ","Let's go to a restaurant.","ચાલો રેસ્ટોરન્ટમાં જઈએ."],
+["beautiful","સુંદર","What a beautiful saree!","કેટલી સુંદર સાડી!"],
+["delicious","સ્વાદિષ્ટ","The food is delicious.","ભોજન સ્વાદિષ્ટ છે."],
+["tomorrow","આવતીકાલ","See you tomorrow.","કાલે મળીએ."],
+["together","સાથે","Let's sit together.","ચાલો સાથે બેસીએ."],
+["umbrella","છત્રી","Take an umbrella.","છત્રી લઈ જાઓ."],
+["potato","બટાકું","Boil a potato.","એક બટાકું બાફો."],
+["chocolate","ચૉકલેટ","Children love chocolate.","બાળકોને ચૉકલેટ ગમે છે."],
+["telephone","ટેલિફોન","The telephone is ringing.","ટેલિફોન વાગે છે."],
+["birthday","જન્મદિવસ","Happy birthday!","જન્મદિવસની શુભેચ્છા!"],
+["exercise","કસરત","I exercise every day.","હું રોજ કસરત કરું છું."],
+["holiday","રજા","Tomorrow is a holiday.","કાલે રજા છે."],
+["memory","યાદ","She has a good memory.","એની યાદશક્તિ સારી છે."],
+["neighbour","પડોશી","My neighbour is kind.","મારા પડોશી માયાળુ છે."],
+["electricity","વીજળી","There is no electricity.","વીજળી નથી."],
+["appointment","મુલાકાતનો સમય","I have an appointment.","મારે મુલાકાતનો સમય લીધેલો છે."],
+["temperature","તાપમાન","Check the temperature.","તાપમાન તપાસો."],
+["celebrate","ઉજવવું","Let's celebrate.","ચાલો ઉજવીએ."],
+["understand","સમજવું","I understand.","હું સમજું છું."]],
+tone:[
+["Are you coming?","તમે આવો છો?"],["Is it ready?","એ તૈયાર છે?"],["Can I help you?","હું મદદ કરું?"],["Do you like tea?","તમને ચા ગમે છે?"],
+["Is this your bag?","આ તમારી થેલી છે?"],["Shall we go?","જઈએ?"],["Are you free today?","આજે તમે નવરા છો?"],["Is it far?","એ દૂર છે?"],
+["Is the shop open?","દુકાન ખુલ્લી છે?"],["Did you eat?","તમે જમ્યાં?"],["Are you tired?","તમે થાકી ગયાં?"],["Is it raining?","વરસાદ પડે છે?"],
+["Do you want more?","તમારે વધુ જોઈએ છે?"],["Can you hear me?","મારો અવાજ આવે છે?"],["Is this seat free?","આ બેઠક ખાલી છે?"],["Have you finished?","તમે પૂરું કર્યું?"],
+["Is the milk hot?","દૂધ ગરમ છે?"],["Shall I call you?","હું તમને ફોન કરું?"],["Are the guests here?","મહેમાનો આવી ગયા?"],["Did he call?","એનો ફોન આવ્યો?"],
+["Is it too spicy?","એ બહુ તીખું છે?"],["Can we sit here?","અમે અહીં બેસી શકીએ?"],["Do you know her?","તમે એને ઓળખો છો?"],["Is the doctor in?","ડૉક્ટર છે?"],
+["Will you come tomorrow?","તમે કાલે આવશો?"],["Is that enough?","એટલું પૂરતું છે?"],["Are you feeling better?","હવે સારું લાગે છે?"],["Can I pay by card?","કાર્ડથી ચૂકવી શકું?"],
+["Is it on sale?","એ સેલમાં છે?"],["Shall we have tea?","ચા પીએ?"]]
+};
+
+/* Gujarati meanings for every accent-step word inside the lessons */
+const GUW={
+"the":"(નામ પહેલાં વપરાતો શબ્દ)","this":"આ","that":"તે","there":"ત્યાં","three":"ત્રણ","thick":"જાડું","thin":"પાતળું","mother":"માતા","tree":"ઝાડ","thank":"આભાર માનવો","tank":"ટાંકી","tin":"ડબ્બો / પતરું",
+"vacuum":"વેક્યુમ ક્લીનર","very":"ખૂબ","every":"દરેક","oven":"ઓવન","sieve":"ચાળણી","sunday evening":"રવિવારની સાંજ","save":"બચાવવું","van":"વાન","wary":"સાવચેત","vow":"પ્રતિજ્ઞા","wow":"વાહ","veil":"ઘૂંઘટ / પડદો","whale":"વ્હેલ માછલી",
+"son":"દીકરો","sun":"સૂરજ","sister":"બહેન","sit":"બેસવું","seat":"બેઠક","children":"બાળકો","his":"તેનું","he's":"તે છે","live":"રહેવું","leave":"છોડવું / નીકળવું",
+"wake":"જાગવું","walk":"ચાલવું","water":"પાણી","watch":"જોવું / ઘડિયાળ","warm":"હૂંફાળું","week":"અઠવાડિયું","work":"કામ","window":"બારી",
+"add":"ઉમેરવું","hand":"હાથ","cold":"ઠંડું","mixed":"ભેળવેલું","salt":"મીઠું","round":"ગોળ","soft":"નરમ","bread":"બ્રેડ","card":"કાર્ડ","car":"ગાડી","coal":"કોલસો","went":"ગયાં","when":"ક્યારે",
+"is":"છે","was":"હતું","drains":"ગટરો","pipes":"પાઇપો","bulbs":"બલ્બ","tools":"ઓજારો","noise":"ઘોંઘાટ","close":"બંધ કરવું","place":"જગ્યા","plays":"રમે છે","bus":"બસ","buzz":"ગુંજારો","price":"કિંમત","prize":"ઇનામ",
+"watched":"જોયું","relaxed":"આરામ કર્યો","ordered":"મંગાવ્યું","played":"રમ્યાં","listened":"સાંભળ્યું","rested":"આરામ કર્યો","wanted":"જોઈતું હતું","invited":"આમંત્રણ આપ્યું","walked":"ચાલ્યાં","clean":"સાફ કરવું","cleaned":"સાફ કર્યું","want":"જોઈએ",
+"soil":"માટી","seeds":"બીજ","small":"નાનું","spray":"છંટકાવ","spring":"વસંત","stem":"ડાળખી","sweet":"મીઠું","grocery":"કરિયાણું","vegetable":"શાકભાજી","delivery":"ડિલિવરી","discount":"વળતર","account":"ખાતું","packet":"પડીકું","litre":"લિટર","expiry":"મુદત પૂરી થવી",
+"silver":"ચાંદી","velvet":"મખમલ","violet":"જાંબલી","sleeve":"બાંય","five":"પાંચ","seven":"સાત","value":"કિંમત / મૂલ્ય","festive":"તહેવારનું","vest":"બંડી","west":"પશ્ચિમ","vine":"વેલ","wine":"દારૂ (વાઇન)","vet":"પશુ ડૉક્ટર","wet":"ભીનું",
+"third":"ત્રીજું","thirty":"ત્રીસ","both":"બંને","with":"સાથે","clothes":"કપડાં","they":"તેઓ","day":"દિવસ","then":"પછી","den":"ગુફા","those":"પેલાં","doze":"ઝોકું",
+"website":"વેબસાઇટ","where":"ક્યાં","will":"કરીશ / થશે","wait":"રાહ જોવી","worth":"લાયક / કિંમતનું","watchman":"ચોકીદાર","washing machine":"કપડાં ધોવાનું મશીન",
+"less":"ઓછું","fixed":"નક્કી / સમું કર્યું","deal":"સોદો","cheap":"સસ્તું","bit":"થોડું","bet":"શરત","dill":"સુવા (ભાજી)","chip":"ચિપ / ટુકડો","lass":"છોકરી",
+"notes":"નોટો","coins":"સિક્કા","cards":"કાર્ડ","rupees":"રૂપિયા","receipts":"પાવતીઓ","has":"પાસે છે","please":"મહેરબાની કરીને","sip":"ઘૂંટડો","zip":"ઝિપ / ચેન","sue":"દાવો માંડવો","zoo":"પ્રાણીસંગ્રહાલય","rice":"ચોખા / ભાત","rise":"ઊગવું / વધવું",
+"bought":"ખરીદ્યું","receipt":"પાવતી","refund":"પૈસા પાછા","stained":"ડાઘવાળું","torn":"ફાટેલું","build":"બાંધવું","bill":"બિલ","road":"રસ્તો","row":"હાર / લાઇન","mind":"મન","mine":"મારું",
+"throat":"ગળું","thermometer":"થર્મોમીટર","think":"વિચારવું","health":"આરોગ્ય","breathe":"શ્વાસ લેવો","months":"મહિના","strip":"પટ્ટી","strength":"શક્તિ","stomach":"પેટ","swallow":"ગળવું","spoon":"ચમચી","stock":"માલ / જથ્થો","sugar-free":"ખાંડ વગરનું",
+"knee":"ઘૂંટણ","neck":"ગરદન","hip":"થાપો","heel":"એડી","feel":"અનુભવવું","fill":"ભરવું","sleep":"ઊંઘ","slip":"લપસવું","hill":"ટેકરી","relax":"આરામ કરવો","stretches":"ખેંચાણની કસરત","knees":"ઘૂંટણ","arms":"હાથ","legs":"પગ","exercise":"કસરત","balance":"સંતુલન","breath":"શ્વાસ",
+"ice":"બરફ","eyes":"આંખો","salad":"કચુંબર","sprouts":"ફણગાવેલાં કઠોળ","snack":"નાસ્તો","sweets":"મીઠાઈ","sugar":"ખાંડ","spinach":"પાલક","steamed":"બાફેલું",
+"tooth":"દાંત","teeth":"દાંત (બહુવચન)","mouth":"મોં","read":"વાંચવું","blurred":"ઝાંખું","frame":"ફ્રેમ","lens":"કાચ / લેન્સ","need":"જરૂર","clear":"સ્પષ્ટ","old":"જૂનું","hold":"પકડવું",
+"checked":"તપાસ્યું","cooked":"રાંધ્યું","worried":"ચિંતિત","recovered":"સાજું થયું","called":"ફોન કર્યો / બોલાવ્યું","covered":"ઢાંક્યું","needed":"જરૂર હતી","cook":"રાંધવું","play":"રમવું",
+"way":"રસ્તો / રીત","why":"શા માટે","wheel":"પૈડું","these":"આ બધાં","berth":"બર્થ (ટ્રેનની પથારી)","room":"ઓરડો","full":"ભરેલું","pool":"તરણકુંડ","look":"જોવું","food":"ખોરાક","book":"ચોપડી / બુક કરવું","good":"સારું","fool":"મૂર્ખ","pull":"ખેંચવું","luke":"લ્યૂક (નામ)",
+"straight":"સીધું","street":"શેરી","station":"સ્ટેશન","school":"શાળા","store":"દુકાન","signal":"સિગ્નલ","second":"બીજું / સેકન્ડ","slowly":"ધીમેથી",
+"via":"થઈને","over":"ઉપર / પૂરું","vile parle":"વિલે પાર્લે","travel":"પ્રવાસ","drive":"ગાડી ચલાવવી","ticket":"ટિકિટ","available":"ઉપલબ્ધ","confirmed":"પાકું થયેલું","cancel":"રદ કરવું","advance":"અગાઉથી","january":"જાન્યુઆરી","udaipur":"ઉદયપુર","citizen":"નાગરિક",
+"lost":"ખોવાયું","left":"ડાબે / રહી ગયું","dropped":"પડી ગયું","found":"મળ્યું","filed":"નોંધાવ્યું","blocked":"બંધ કર્યું",
+"together":"સાથે","thank you":"આભાર","fourth":"ચોથું","welcome":"સ્વાગત","what":"શું","wonderful":"અદ્ભુત","invite":"આમંત્રણ આપવું","party":"પાર્ટી",
+"ship":"વહાણ","sheep":"ઘેટું","beat":"ધબકવું / હરાવવું","bad":"ખરાબ","bed":"પલંગ","cat":"બિલાડી","cut":"કાપવું",
+"festivals":"તહેવારો","lamps":"દીવા","wishes":"શુભેચ્છાઓ","blessings":"આશીર્વાદ","relatives":"સગાંવહાલાં","uttarayan's":"ઉત્તરાયણનું",
+"visit":"મુલાકાત લેવી","evening":"સાંજ","devotee":"ભક્ત","worship":"પૂજા","wish":"ઇચ્છા",
+"heard":"સાંભળ્યું","sent":"મોકલ્યું","phoned":"ફોન કર્યો","told":"કહ્યું","held":"પકડ્યું / યોજ્યું","end":"અંત","land":"જમીન","bride":"નવવધૂ","groom":"વરરાજા","gift":"ભેટ","guest":"મહેમાન",
+"could":"કરી શક્યું","cooed":"ઘૂ-ઘૂ કર્યું","still":"હજી","story":"વાર્તા","special":"ખાસ","smile":"સ્મિત","stay":"રહેવું",
+"deposits":"થાપણો","cheques":"ચેક","documents":"દસ્તાવેજો","as":"તરીકે / જેમ","does":"કરે છે",
+"speed":"ઝડપ","stamp":"ટપાલ ટિકિટ","scale":"વજનકાંટો","scheme":"યોજના","send":"મોકલવું","safely":"સલામત રીતે",
+"washing":"ધોવું","warranty":"વૉરંટી","working":"ચાલુ / કામ કરતું","wire":"તાર","lift":"લિફ્ટ","fit":"બેસાડવું / માપસર","feet":"પગ","leaved":"પાંદડાંવાળું","steel":"સ્ટીલ",
+"month":"મહિનો","bathroom":"બાથરૂમ","videos":"વિડિયો","photos":"ફોટા","apps":"ઍપ","messages":"સંદેશા","calls":"ફોન કૉલ",
+"because":"કારણ કે","paid":"ચૂકવ્યું","handed":"સોંપ્યું","reached":"પહોંચ્યું","packed":"પૅક કર્યું",
+"video":"વિડિયો","voice":"અવાજ","love":"પ્રેમ","have":"પાસે હોવું","maths":"ગણિત","looked":"જોયું","jumped":"કૂદ્યું","lived":"રહ્યાં","happened":"બન્યું","started":"શરૂ થયું","asked":"પૂછ્યું",
+"sleepy":"ઊંઘરેટું","switch":"સ્વિચ","star":"તારો","snore":"નસકોરાં","which":"કયું","won":"જીત્યાં","snow":"બરફ","hot":"ગરમ","hat":"ટોપી","coat":"કોટ",
+"birthday":"જન્મદિવસ","them":"તેમને","though":"છતાં","truth":"સત્ય","other":"બીજું","rather":"તેના કરતાં",
+"climbed":"ચઢ્યાં","moved":"ખસ્યાં / રહેવા ગયાં","married":"પરણ્યાં","improve":"સુધારવું","give":"આપવું",
+"elegant":"શાલીન","patient":"ધીરજવાળું / દર્દી","professor":"પ્રોફેસર","secretary":"સેક્રેટરી","beautiful":"સુંદર","hard-working":"મહેનતુ","granddaughter":"પૌત્રી","everyone":"સૌ",
+"beach":"દરિયાકિનારો","lake":"તળાવ","lack":"અછત","green":"લીલું","grin":"હસવું",
+"relieved":"રાહત થઈ","excited":"ઉત્સાહિત","surprised":"આશ્ચર્યચકિત","tired":"થાકેલું","upset":"નારાજ","calmed":"શાંત થયું","interested":"રસ ધરાવતું",
+"anniversary":"વર્ષગાંઠ","organising":"ગોઠવવું","grateful":"આભારી","occasion":"પ્રસંગ","family":"કુટુંબ",
+"grabbed":"ઝૂંટવ્યું","laughed":"હસ્યાં","shocked":"ચોંકી ગયાં","pen":"પેન","pan":"તવી","walked":"ચાલ્યાં",
+"are these fresh?":"આ તાજાં છે?","is this enough?":"આટલું પૂરતું છે?","do you have peas?":"તમારી પાસે વટાણા છે?","can i pay by phone?":"ફોનથી પૈસા આપી શકું?","is it sweet?":"એ મીઠું છે?","are they local?":"એ અહીંનાં છે?","is that all?":"બસ આટલું?","shall i take two?":"બે લઉં?",
+"is the flight on time?":"ફ્લાઇટ સમયસર છે?","is this gate twelve?":"આ ગેટ બાર છે?","can i take this?":"આ લઈ જઈ શકું?","is boarding open?":"બોર્ડિંગ શરૂ થયું?","do i need my id?":"મારું ઓળખપત્ર જોઈશે?","is this my seat?":"આ મારી બેઠક છે?","can i sit here?":"અહીં બેસી શકું?","is it delayed?":"એ મોડું છે?",
+"could you check?":"તમે તપાસી શકશો?","is it ready?":"એ તૈયાર છે?","can you change it?":"તમે એ બદલી શકશો?","is the manager here?":"મૅનેજર અહીં છે?","could you help me?":"તમે મને મદદ કરશો?","is this fresh?":"આ તાજું છે?","may i see the bill?":"બિલ જોઈ શકું?","will it take long?":"બહુ વાર લાગશે?",
+"is it my turn?":"મારો વારો છે?","did you get a six?":"તને છ આવ્યા?","shall we play again?":"ફરી રમીએ?","are you ready?":"તું તૈયાર છે?","can i go first?":"હું પહેલાં જાઉં?","is that fair?":"એ બરાબર છે?","do you give up?":"તું હાર માને છે?","did i win?":"હું જીતી?"
+};
+
 "use strict";
 /* ============ COURSE MAP ============ */
 const LEVELS = [
@@ -1175,17 +1522,22 @@ const STEPS = [
   {key:"wrap", name:"Wrap-up", gu:"સમાપ્તિ"}
 ];
 const CLINIC = [
-  {key:"v", name:"v sound", gu:"v અવાજ", items:["very","vegetables","van","five","seven","village","love","visit"]},
-  {key:"w", name:"w sound", gu:"w અવાજ", items:["water","window","walk","wake up","west","wedding","winter","wash"]},
-  {key:"z", name:"z sound", gu:"z અવાજ", items:["zero","zoo","zip","busy","easy","size","season","reason"]},
-  {key:"th", name:"th sound", gu:"th અવાજ", items:["thank you","three","think","this","mother","the","brother","weather"]},
-  {key:"s", name:"s at the start", gu:"શરૂઆતમાં s", items:["school","station","speak","small","street","stop","spicy","sleep"]},
-  {key:"vowel", name:"short vowels", gu:"ટૂંકા સ્વર", items:["bad","bed","ship","sheep","cat","cut","sit","seat"]},
-  {key:"fin", name:"word endings", gu:"શબ્દનો છેલ્લો અવાજ", items:["hand","cold","milk","bread","fast","bag","help","went"]},
-  {key:"ed", name:"-ed endings", gu:"-ed અંત", items:["walked","cooked","cleaned","played","wanted","needed","washed","called"]},
-  {key:"stress", name:"word stress", gu:"શબ્દ પર ભાર", items:["tomato","banana","vegetable","comfortable","hotel","photograph","computer","important"]},
-  {key:"tone", name:"question tone", gu:"પ્રશ્નનો સૂર", items:["Are you coming?","Is it ready?","Can I help you?","Do you like tea?","Is this your bag?","Shall we go?","Are you free today?","Is it far?"]}
+  {key:"v", name:"v sound", gu:"v અવાજ"},
+  {key:"w", name:"w sound", gu:"w અવાજ"},
+  {key:"z", name:"z sound", gu:"z અવાજ"},
+  {key:"th", name:"th sound", gu:"th અવાજ"},
+  {key:"s", name:"s at the start", gu:"શરૂઆતમાં s"},
+  {key:"vowel", name:"short and long vowels", gu:"ટૂંકા અને લાંબા સ્વર"},
+  {key:"fin", name:"word endings", gu:"શબ્દનો છેલ્લો અવાજ"},
+  {key:"ed", name:"-ed endings", gu:"-ed અંત"},
+  {key:"stress", name:"word stress", gu:"શબ્દ પર ભાર"},
+  {key:"tone", name:"question tone", gu:"પ્રશ્નનો સૂર"}
 ];
+CLINIC.forEach(c=>{ c.items=(CLINIC_BANK[c.key]||[]).map(x=>({w:x[0],gu:x[1],s:x[2]||x[0],sgu:x[3]||x[1]})); });
+const CLINIC_SET=10;
+/* names and Indian words that speech checking often mishears: never block on these */
+const LENIENT=new Set("aarav aarti ahmedabad anaya andheri asha bengaluru beta bhai bhaji ben chana chintu dada dadar dadi dal dhokla dhoklas diwali dosa dosas garba garbo ghatkopar gujarat gujarati himalayas khichdi kurta mahesh makhana mehendi mumbai nariman navratri pav pheras prasad puja pune puris rangoli rao rekha riya roti sangeet saree sarees shah surat theplas toor tulsi udaipur uttarayan vadodara kerala toronto patel ludo kyc otp pnr upi qr id ac tv whatsapp wi fi wifi meena priya rohan kavita aarav's mrs mr".split(" "));
+const skel=x=>String(x||"").replace(/[aeiouy]/g,"");
 const TEST = ["Very good.","I want water.","We have five vegetables.","The van is very wide.","Zero is a number.","The zoo is closed today.","Thank you very much.","I think it is three o'clock.","This is my mother.","My school is near the station.","Please speak slowly.","The street is small.","The bed is near the window.","I have a bad cold.","The ship is big.","I want one cup of tea.","Where are you going?","My husband is coming home.","She is my sister.","Can you help me, please?"];
 const TIPS = {
   v:{en:"v: rest your top teeth on your lower lip and buzz.", gu:"v: ઉપરના દાંત નીચલા હોઠ પર રાખી ગુંજારો કરો."},
@@ -1208,8 +1560,8 @@ const ASHA = "Asha";
 const KEY = (typeof STORE_KEY!=="undefined")? STORE_KEY : "boloEnglish.v1";
 function freshProgress(){
   return {app:"BoloEnglish", version:2, name:"", goal:15, setupDone:false, lastUnit:"L1U1", lastSaved:null,
-    settings:{voiceF:"", voiceM:"", rate:0.9, textSize:"M", guj:"tap", recLang:"en-IN", recordWhile:true, unlockAll:false, lockLevels:false},
-    known:[],
+    settings:{voiceF:"", voiceM:"", rate:0.9, textSize:"M", guj:"always", recLang:"en-IN", recordWhile:true, unlockAll:false, lockLevels:false, gujV4:true},
+    known:[], clinicMiss:{},
     days:{}, units:{}, words:[], deck:[], history:[], test:[], sounds:{}};
 }
 let P = freshProgress();
@@ -1223,6 +1575,7 @@ function load(){
       P.settings = Object.assign(freshProgress().settings, d.settings||{});
       if(d.settings && d.settings.voiceURI && !P.settings.voiceF) P.settings.voiceF = d.settings.voiceURI; // from prototype
       P.sounds = P.sounds||{};
+      if(!(d.settings&&d.settings.gujV4)){ P.settings.guj="always"; P.settings.gujV4=true; }
     }
   }catch(e){ memoryOnly = true; }
 }
@@ -1332,17 +1685,21 @@ function soundTip(e,h){
   if(sk(e)===sk(h)) return "vowel";
   return "gen";
 }
-function checkSentence(target, heard){
+function checkSentence(target, heard, opt){
+  opt=opt||{};
   const exp=norm(target), got=norm(heard);
   const al=align(exp,got);
   al.forEach(x=>{ if(x.st==="bad"&&x.heard&&plural(x.w,x.heard)) x.st="near"; });
+  al.forEach(x=>{ if(x.st!=="ok" && (LENIENT.has(x.w) || (x.w.length===1 && x.w!=="a" && x.w!=="i"))) x.st="ok"; });
+  if(opt.vowel) al.forEach(x=>{ if(x.st==="bad"&&x.heard&&skel(x.w)===skel(x.heard)) { x.st="ok"; x.vowelSoft=true; } });
   const pts=al.reduce((n,x)=>n+(x.st==="ok"?1:x.st==="near"?0.75:0),0);
   const score= exp.length? pts/exp.length : 0;
   const disp=target.split(/\s+/);
   const firstBad=al.find(x=>x.st!=="ok");
   let tip=null;
   if(firstBad){ tip={word:firstBad.w, key: firstBad.st==="miss"?"miss":firstBad.st==="near"?"ends":soundTip(firstBad.w, firstBad.heard)}; }
-  return {al, disp, score, tip, heard};
+  const short = exp.length>=4 && got.length < Math.max(2, Math.ceil(exp.length*0.4)) && score<0.6;
+  return {al, disp, score, tip, heard, short};
 }
 function renderCheck(r){
   if(!r) return "";
@@ -1350,6 +1707,7 @@ function renderCheck(r){
            : r.al.map(a=>`<span class="w-${a.st}">${esc(a.w)}</span>`).join(" ");
   let out=`<div class="small muted">What you said</div><div class="words">${html}</div><div class="small muted">Heard: “${esc(r.heard||"…")}”</div>`;
   if(r.score>=0.999) out+=`<div class="praise">${esc(ASHA)}: ${praiseWord()}</div>`;
+  else if(r.focusNote) out+=`<div class="praise">${esc(ASHA)}: The sound you are practising was clear. Well done!</div>`;
   else if(r.tip){ const t=TIPS[r.tip.key]; out+=`<div class="tip"><b>${esc(r.tip.word)}</b> — ${esc(t.en)}<div class="gu">${esc(t.gu)}</div></div>`; }
   return out;
 }
@@ -1453,6 +1811,7 @@ const LISTEN_ERR={
   notallowed:"Speech checking is blocked. Turn on Siri and allow the microphone for Safari, then try again.",
   failed:"Listening did not start. Please try again.",
   retry:"Please try again.",
+  short:"I heard only a few words. Please say the whole sentence again, a little slowly.",
   nomic:"Microphone is not available. Allow it for this website in Safari settings."
 };
 
@@ -1556,7 +1915,7 @@ function vCourse(){
 /* ============ SPEAK CARD ============ */
 function speakCard(item, opts){
   opts=opts||{};
-  const sp = S.sp && S.sp.text===item.text ? S.sp : (S.sp={text:item.text, gu:item.gu, result:null, tries:0, live:"", self:false, err:null, kind:opts.kind||"sentence", sound:opts.sound||null});
+  const sp = S.sp && S.sp.text===item.text ? S.sp : (S.sp={text:item.text, gu:item.gu, result:null, tries:0, live:"", self:false, err:null, kind:opts.kind||"sentence", sound:opts.sound||null, focus:opts.focus||null, vowel:!!opts.vowel});
   let result="";
   if(sp.live) result=`<div class="small muted">Listening…</div><div class="words">${esc(sp.live)}</div>`;
   else if(sp.self) result=`<div class="small muted">Speech checking is not available right now.</div><p>Press <b>Hear me</b>, compare with <b>Play</b>, and choose:</p><div class="row"><button class="btn small" data-act="selfok">I said it right</button><button class="btn small" data-act="selfno">Not yet</button></div>`;
@@ -1565,13 +1924,15 @@ function speakCard(item, opts){
   else result=`<div class="muted">Press <b>Play</b> to listen. Then hold the round button and say it.</div>`;
   return `<div class="card">
     ${opts.label?`<div class="small muted">${esc(opts.label)}</div>`:""}
+    ${opts.focus?`<div class="focusw"><span class="fw">${esc(opts.focus)}</span><span class="gu">${esc(opts.focusGu||"")}</span><button class="btn small" data-act="say" data-t="${esc(opts.focus)}">▶</button><button class="btn small" data-act="sayslow" data-t="${esc(opts.focus)}">Slow</button></div><div class="small muted" style="margin-top:.5rem">Say this sentence:</div>`:""}
     <div class="target">${esc(item.text)}</div>${guLine(item.gu)}
     <div class="row" style="margin-top:.6rem"><button class="btn" data-act="say" data-t="${esc(item.text)}">▶ Play</button><button class="btn" data-act="sayslow" data-t="${esc(item.text)}">Play slowly</button>${opts.shadow?`<button class="btn" data-act="shadow" data-t="${esc(item.text)}">Shadow</button>`:""}</div>
     <div class="speak" style="margin-top:1rem">
       <div class="micwrap"><button class="mic" data-hold="1" aria-label="Hold to speak">Hold<small>to speak</small></button></div>
       <div class="result">${result}</div>
     </div>
-    <div class="row" style="margin-top:.8rem"><button class="btn" data-act="hearme" ${lastAudioUrl?"":"disabled"}>Hear me</button>${sp.result||sp.err?`<button class="btn" data-act="retry">Try again</button>`:""}</div>
+    <div class="row" style="margin-top:.8rem"><button class="btn" data-act="hearme" ${lastAudioUrl?"":"disabled"}>Hear me</button>${sp.result||sp.err?`<button class="btn" data-act="retry">Try again</button>`:""}${sp.tries>=3 && !(sp.result&&sp.result.pass) ? `<button class="btn soft" data-act="moveon">Well tried, move on ›</button>`:""}</div>
+    ${sp.tries>=3 && !(sp.result&&sp.result.pass) ? `<div class="small muted" style="margin-top:.4rem">Speech checking sometimes mishears. If it sounded right in “Hear me”, it is fine to move on.<div class="gu">ક્યારેક મશીન બરાબર સાંભળતું નથી. “Hear me”માં બરાબર લાગે તો આગળ વધો.</div></div>`:""}
   </div>`;
 }
 function recordSound(key, ok){ if(!key) return; const s=P.sounds[key]||(P.sounds[key]={tries:0,ok:0,recent:[]}); s.tries++; if(ok) s.ok++; s.recent.push(ok?1:0); if(s.recent.length>10) s.recent.shift(); }
@@ -1581,12 +1942,21 @@ function onSpeakResult(heard, err){
   if(err==="self"){ sp.self=true; render(); return; }
   if(err){ sp.err=err; sp.result=null; render(); return; }
   sp.err=null; sp.tries++;
-  sp.result=checkSentence(sp.text, heard);
-  const perfect=sp.result.score>=0.999;
+  const res=checkSentence(sp.text, heard, {vowel:sp.vowel});
+  if(res.short){ sp.err="short"; sp.result=null; render(); return; }
+  sp.result=res;
+  let perfect=res.score>=0.999;
+  if(sp.focus){
+    const fw=norm(sp.focus); const fx=res.al.filter(x=>fw.includes(x.w));
+    res.focusOK = fx.length>0 && fx.every(x=>x.st==="ok");
+    if(res.focusOK && !perfect) res.focusNote=true;
+  }
+  res.pass = perfect || !!res.focusOK;
   P.history.push({date:today(), text:sp.text, heard, score:+sp.result.score.toFixed(2)}); if(P.history.length>500) P.history.shift();
-  if(sp.sound) recordSound(sp.sound, perfect);
+  if(sp.sound) recordSound(sp.sound, sp.focus? !!res.focusOK : perfect);
+  if(sp.focus && S.practice && S.practice.mode==="clinic"){ const k=S.practice.k; const m=P.clinicMiss[k]||(P.clinicMiss[k]=[]); const i=m.indexOf(sp.focus); if(res.focusOK){ if(i>=0) m.splice(i,1); } else if(i<0){ m.push(sp.focus); if(m.length>15) m.shift(); } }
   else if(sp.result.tip && ["v","w","th","z","s","vowel"].includes(sp.result.tip.key)) recordSound(sp.result.tip.key,false);
-  if(!perfect && sp.kind!=="test") addToDeck(sp.text, sp.gu, "sentence");
+  if(!perfect && !res.focusOK && sp.kind!=="test") addToDeck(sp.text, sp.gu, "sentence");
   if(S.view==="lesson"){ S.lessonScores[STEPS[S.step].key+":"+sp.text]=sp.result.score; }
   if(S.view==="practice"&&S.practice&&S.practice.mode==="review"){ const it=P.deck.find(x=>x.text===sp.text); if(it) reviewResult(it, perfect); }
   persist(); render();
@@ -1619,11 +1989,19 @@ function lVocab(){
   <div class="row" style="justify-content:space-between">${subNav(U().words.length)}<button class="btn small ${known?"soft":""}" data-act="known" data-t="${esc(w.text)}">${known?"✓ I know this word":"I already know this word"}</button></div>`;
 }
 function lPractice(){ const it=U().practice[S.sub]; return `<p>Sentences you can use in this situation.</p>${speakCard(it,{label:`Sentence ${S.sub+1} of ${U().practice.length}`,shadow:true})}${subNav(U().practice.length)}`; }
-function accentItems(u){ return [...u.accent.words.map(w=>({text:w,gu:""})), ...u.accent.pairs.map(p=>({text:p[0]+", "+p[1],gu:"",pair:true}))]; }
+function guOf(w){ return (typeof GUW!=="undefined" && GUW[String(w).toLowerCase()])||""; }
+function pickClinic(c){
+  const all=c.items.slice(); for(let i=all.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; }
+  const miss=(P.clinicMiss&&P.clinicMiss[c.key])||[];
+  const first=all.filter(x=>miss.includes(x.w)).slice(0,4);
+  const rest=all.filter(x=>!first.includes(x));
+  return first.concat(rest).slice(0,CLINIC_SET).sort(()=>Math.random()-0.5);
+}
+function accentItems(u){ return [...u.accent.words.map(w=>({text:w,gu:guOf(w)})), ...u.accent.pairs.map(p=>({text:p[0]+", "+p[1],gu:[guOf(p[0]),guOf(p[1])].filter(Boolean).join(" · "),pair:true}))]; }
 function lAccent(){
   const a=U().accent; const items=accentItems(U()); const it=items[S.sub]; const tip=TIPS[a.key];
   return `<p>Today's sound: <b>${esc(a.title)}</b></p><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>
-  ${speakCard(it,{label:it.pair?"Sound pair: say both words, clearly different":"Word",kind:"clinic",sound:a.key})}${subNav(items.length)}`;
+  ${speakCard(it,{label:it.pair?"Sound pair: say both words, clearly different":"Word",kind:"clinic",sound:a.key,vowel:a.key==="vowel"||!!it.pair})}${subNav(items.length)}`;
 }
 function lBuild(){
   const item=buildOf(U())[S.sub];
@@ -1664,7 +2042,7 @@ function lRole(){
     else if(r.fb) res=r.fb;
     else res=`<div class="muted">Your turn. Hold the button and answer ${esc(R.partner)}.</div><div class="row" style="margin-top:.4rem"><button class="btn small" data-act="rphint">Help in Gujarati</button></div>${r.showHint?`<div class="gu" style="margin-top:.4rem">${esc(turn.hint)}</div>`:""}`;
     panel=`<div class="speak"><div class="micwrap"><button class="mic" data-hold="rp" aria-label="Hold to speak">Hold<small>to speak</small></button></div><div class="result">${res}</div></div>
-    <div class="row" style="margin-top:.8rem"><button class="btn" data-act="say" data-t="${esc(line)}" data-g="${R.g}">▶ Hear ${esc(R.partner)} again</button><button class="btn" data-act="hearme" ${lastAudioUrl?"":"disabled"}>Hear me</button>${r.tries>=2?`<button class="btn" data-act="rpskip">Show answer and continue</button>`:""}</div>`;
+    <div class="row" style="margin-top:.8rem"><button class="btn" data-act="say" data-t="${esc(line)}" data-g="${R.g}">▶ Hear ${esc(R.partner)} again</button><button class="btn" data-act="hearme" ${lastAudioUrl?"":"disabled"}>Hear me</button>${r.tries>=2?`<button class="btn soft" data-act="rpskip">Well tried, show answer and move on ›</button>`:""}</div>`;
   }
   return `<p>${esc(R.intro)}</p>
   <div class="card"><div class="dlg">${bubbles}<div class="bub"><div class="who">${esc(R.partner)}</div><div style="font-weight:600">${esc(line)}</div></div></div></div>
@@ -1675,8 +2053,10 @@ function onRoleResult(heard, err){
   const r=S.rp; r.live="";
   if(err==="self"){ r.self=true; render(); return; }
   if(err){ r.err=err; render(); return; }
-  r.err=null; r.tries++;
+  r.err=null;
   const turn=U().roleplay.turns[r.turn];
+  { const gw=norm(heard); if(turn.model.split(/\s+/).length>=4 && gw.length<2){ r.tries++; r.err="short"; render(); return; } }
+  r.tries++;
   const m=matchAnswer(turn, heard);
   const pretty=heard.charAt(0).toUpperCase()+heard.slice(1);
   if(m.score>=0.8){
@@ -1743,11 +2123,16 @@ function vPractice(){
   }
   if(pr.mode==="clinicmenu"){
     return `<h1>Accent workshop</h1><p class="muted">Short drills for the sounds Gujarati speakers find hardest.</p>${CLINIC.map(c=>{ const s=P.sounds[c.key]; const pct=s&&s.recent.length?Math.round(s.recent.reduce((a,b)=>a+b,0)/s.recent.length*100):null;
-      return `<button class="listbtn" data-act="practice" data-p="clinic" data-k="${c.key}"><span><b>${esc(c.name)}</b> <span class="gu">${esc(c.gu)}</span><br><span class="muted">${c.items.slice(0,4).join(", ")}…${pct!=null?` · ${pct}% recently`:""}</span></span><span>›</span></button>`; }).join("")}`;
+      return `<button class="listbtn" data-act="practice" data-p="clinic" data-k="${c.key}"><span><b>${esc(c.name)}</b> <span class="gu">${esc(c.gu)}</span><br><span class="muted">${c.items.slice(0,4).map(x=>x.w).join(", ")}… · ${c.items.length} words${pct!=null?` · ${pct}% recently`:""}</span></span><span>›</span></button>`; }).join("")}`;
   }
   if(pr.mode==="clinic"){
-    const c=CLINIC.find(x=>x.key===pr.k); const w=c.items[pr.i%c.items.length]; const tip=TIPS[c.key];
-    return `<h1>${esc(c.name)}</h1><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>${speakCard({text:w,gu:""},{label:`Word ${pr.i%c.items.length+1} of ${c.items.length}`,kind:"clinic",sound:c.key})}<div class="row" style="justify-content:flex-end"><button class="btn main" data-act="pnext">Next word ›</button></div>`;
+    const c=CLINIC.find(x=>x.key===pr.k); const tip=TIPS[c.key];
+    if(!pr.list) pr.list=pickClinic(c);
+    if(pr.i>=pr.list.length){
+      return `<h1>${esc(c.name)}</h1><div class="card"><div class="praise">${pr.list.length} words done. Well done!</div><p class="gu">${pr.list.length} શબ્દો પૂરા. શાબાશ!</p><div class="row"><button class="btn main" data-act="clinicmore">10 more words</button><button class="btn" data-act="back">Back to sounds</button></div></div>`;
+    }
+    const it=pr.list[pr.i]; const isQ=c.key==="tone";
+    return `<h1>${esc(c.name)} <span class="gu small">${esc(c.gu)}</span></h1><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>${speakCard({text:it.s,gu:it.sgu},{label:`${isQ?"Question":"Word"} ${pr.i+1} of ${pr.list.length}`,kind:"clinic",sound:c.key,focus:isQ?null:it.w,focusGu:it.gu,vowel:c.key==="vowel",shadow:true})}<div class="row" style="justify-content:flex-end"><button class="btn main" data-act="pnext">Next ›</button></div>`;
   }
   if(pr.mode==="build"){ return `<h1>Sentence builder</h1><p class="muted">${esc(U().title)}</p>`+lBuild(); }
   if(pr.mode==="buildmenu"){
@@ -1827,7 +2212,7 @@ function vSettings(){
     <div class="row"><button class="btn soft" data-act="save">Save backup</button><button class="btn" data-act="restore">Restore from file</button></div></div>
   <div class="card"><b>Course</b><label class="f">Levels</label><div class="seg"><button class="${!s.lockLevels?"on":""}" data-act="locklv" data-v="0">Open in any order</button><button class="${s.lockLevels?"on":""}" data-act="locklv" data-v="1">One after another</button></div><label class="f">Open all units inside a level without finishing the earlier ones</label><div class="seg"><button class="${s.unlockAll?"on":""}" data-act="unlock" data-v="1">On</button><button class="${!s.unlockAll?"on":""}" data-act="unlock" data-v="0">Off</button></div></div>
   <div class="card"><div class="row"><button class="btn" data-act="go" data-v="setup">Run setup check again</button><button class="btn" data-act="reset">Erase all progress</button></div></div>
-  <p class="muted small">Bolo English · version 3 · ${UNITS.length} of 64 units ready</p>`;
+  <p class="muted small">Bolo English · version 3.1 · ${UNITS.length} of 64 units ready</p>`;
 }
 
 /* ============ SETUP ============ */
@@ -1898,7 +2283,9 @@ document.addEventListener("click", e=>{
       S.view="practice"; S.sp=null;
       S.practice = p==="clinic"? {mode:"clinic",k:el.dataset.k,i:0} : {mode:p,i:0};
       render(); window.scrollTo(0,0); break; }
-    case "pnext": S.practice.i++; S.sp=null; render(); break;
+    case "pnext": S.practice.i++; S.sp=null; render(); window.scrollTo(0,0); break;
+    case "clinicmore": S.practice.list=null; S.practice.i=0; S.sp=null; render(); window.scrollTo(0,0); break;
+    case "moveon": { const c=document.querySelector('[data-act="subnext"]:not([disabled])')||document.querySelector('[data-act="pnext"]')||document.querySelector('[data-act="next"]')||document.querySelector('[data-act="finish"]'); if(c) c.click(); break; }
     case "judge": {
       const sp=S.sp; P.test.push({text:sp.text, heard:sp.result.heard, app: sp.result.score>=0.999?"no":"yes", human:el.dataset.v});
       persist(); S.practice.i++; S.sp=null; render(); break; }

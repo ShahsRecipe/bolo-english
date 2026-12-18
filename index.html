@@ -79,7 +79,10 @@ p{margin:.4rem 0}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .stepbar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:.4rem 0 1rem}
 .stepbar i{display:block;height:100%;background:var(--accent);border-radius:4px}
-.lessonnav{display:flex;gap:.75rem;justify-content:space-between;margin-top:1.25rem}
+.lessonnav{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:.6rem;justify-content:space-between;align-items:center;margin-top:1.25rem;padding:.55rem .6rem;background:var(--top);border:1px solid var(--line);border-radius:999px}
+.lessonnav .btn{min-width:6.5rem}
+.navcount{color:var(--quiet);font-size:.9rem;text-align:center;flex:1;white-space:nowrap}
+@media (min-width:1000px) and (orientation:landscape){ .lessonnav{bottom:1rem} }
 .speak{display:grid;gap:1rem;grid-template-areas:"result" "mic";align-items:center}
 @media (min-width:700px){ .speak{grid-template-columns:190px 1fr;grid-template-areas:"mic result"} }
 .speak .micwrap{grid-area:mic;display:flex;flex-direction:column;align-items:center;gap:.4rem}
@@ -1968,13 +1971,18 @@ function vLesson(){
   const head=`<div class="small muted">Level ${U().level} · Unit ${U().n} · Step ${S.step+1} of 7 · ${esc(st.name)} · <span class="gu">${esc(st.gu)}</span></div><div class="stepbar"><i style="width:${((S.step+1)/7*100).toFixed(0)}%"></i></div>`;
   const body={warm:lWarm,listen:lListen,vocab:lVocab,practice:lPractice,accent:lAccent,role:lRole,wrap:lWrap}[st.key]();
   const isLast=S.step===STEPS.length-1;
-  const nav=`<div class="lessonnav"><button class="btn" data-act="prev" ${S.step===0?"disabled":""}>‹ Back</button>${isLast?`<button class="btn main" data-act="finish">Finish</button>`:`<button class="btn main" data-act="next">Next ›</button>`}</div>`;
-  return head+body+nav;
+  const len=subLen(st.key); const moreSub= len>1 && S.sub<len-1;
+  const back = len>1 && S.sub>0 ? `<button class="btn" data-act="subprev">‹ Back</button>` : `<button class="btn" data-act="prev" ${S.step===0?"disabled":""}>‹ Back</button>`;
+  const fwd = moreSub ? `<button class="btn main" data-act="subnext">Next ›</button>` : isLast ? `<button class="btn main" data-act="finish">Finish</button>` : `<button class="btn main" data-act="next">${len>1?"Next step ›":"Next ›"}</button>`;
+  const mid = len>1 ? `<span class="navcount">${S.sub+1} of ${len}</span>` : `<span class="navcount">Step ${S.step+1} of 7</span>`;
+  return head+body+`<div class="lessonnav">${back}${mid}${fwd}</div>`;
 }
+function subLen(k){ const u=U(); return k==="warm"?warmupOf(u).length : k==="vocab"?u.words.length : k==="practice"?u.practice.length : k==="accent"?accentItems(u).length : 0; }
+function stickyNext(label, extra){ return `<div class="lessonnav">${extra||'<span></span>'}<button class="btn main" data-act="pnext">${label||"Next ›"}</button></div>`; }
 function subNav(len){
-  return `<div class="row" style="justify-content:center"><button class="btn small" data-act="subprev" ${S.sub===0?"disabled":""} aria-label="Previous">‹</button><span class="muted">${S.sub+1} of ${len}</span><button class="btn small" data-act="subnext" ${S.sub>=len-1?"disabled":""} aria-label="Next">›</button></div>`;
+  return `<div class="lessonnav"><button class="btn" data-act="subprev" ${S.sub===0?"disabled":""}>‹ Back</button><span class="navcount">${S.sub+1} of ${len}</span><button class="btn main" data-act="subnext" ${S.sub>=len-1?"disabled":""}>Next ›</button></div>`;
 }
-function lWarm(){ const w=warmupOf(U()); const it=w[S.sub]; return `<p>${esc(ASHA)}: “Three useful phrases for today's topic.”</p>${speakCard(it,{label:"Say it"})}${subNav(w.length)}`; }
+function lWarm(){ const w=warmupOf(U()); const it=w[S.sub]; return `<p>${esc(ASHA)}: “Three useful phrases for today's topic.”</p>${speakCard(it,{label:"Say it"})}`; }
 function lListen(){
   const u=U();
   return `<p>Listen to the conversation. Tap any line to hear it again.</p>
@@ -1986,9 +1994,9 @@ function lVocab(){
   return `<p>${U().words.length} everyday words. Say the example sentence for each one.</p>
   <div class="card wordcard"><div class="pic" aria-hidden="true">${w.pic}</div><div><div style="font-size:1.35rem;font-weight:700">${esc(w.text)}</div><div class="gu">${esc(w.gu)}</div></div><div class="row"><button class="btn small" data-act="say" data-t="${esc(w.text)}">▶</button><button class="btn small" data-act="sayslow" data-t="${esc(w.text)}">Slow</button></div></div>
   ${speakCard({text:w.ex,gu:w.exgu},{label:"Example: listen, then say it",shadow:true})}
-  <div class="row" style="justify-content:space-between">${subNav(U().words.length)}<button class="btn small ${known?"soft":""}" data-act="known" data-t="${esc(w.text)}">${known?"✓ I know this word":"I already know this word"}</button></div>`;
+  <div class="row" style="justify-content:flex-end"><button class="btn small ${known?"soft":""}" data-act="known" data-t="${esc(w.text)}">${known?"✓ I know this word":"I already know this word"}</button></div>`;
 }
-function lPractice(){ const it=U().practice[S.sub]; return `<p>Sentences you can use in this situation.</p>${speakCard(it,{label:`Sentence ${S.sub+1} of ${U().practice.length}`,shadow:true})}${subNav(U().practice.length)}`; }
+function lPractice(){ const it=U().practice[S.sub]; return `<p>Sentences you can use in this situation.</p>${speakCard(it,{label:`Sentence ${S.sub+1} of ${U().practice.length}`,shadow:true})}`; }
 function guOf(w){ return (typeof GUW!=="undefined" && GUW[String(w).toLowerCase()])||""; }
 function pickClinic(c){
   const all=c.items.slice(); for(let i=all.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; }
@@ -2001,7 +2009,7 @@ function accentItems(u){ return [...u.accent.words.map(w=>({text:w,gu:guOf(w)}))
 function lAccent(){
   const a=U().accent; const items=accentItems(U()); const it=items[S.sub]; const tip=TIPS[a.key];
   return `<p>Today's sound: <b>${esc(a.title)}</b></p><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>
-  ${speakCard(it,{label:it.pair?"Sound pair: say both words, clearly different":"Word",kind:"clinic",sound:a.key,vowel:a.key==="vowel"||!!it.pair})}${subNav(items.length)}`;
+  ${speakCard(it,{label:it.pair?"Sound pair: say both words, clearly different":"Word",kind:"clinic",sound:a.key,vowel:a.key==="vowel"||!!it.pair})}`;
 }
 function lBuild(){
   const item=buildOf(U())[S.sub];
@@ -2119,7 +2127,7 @@ function vPractice(){
     const list=dueItems();
     if(!list.length) return `<h1>Smart review</h1><div class="card">Nothing is due today. Words from finished units and sentences you found hard come back here on the right day.</div>`;
     const it=list[pr.i%list.length];
-    return `<h1>Smart review</h1><p class="muted">${list.length} due today</p>${speakCard(it,{label:it.kind==="word"?"New word":"Sentence"})}<div class="row"><button class="btn small" data-act="knownreview" data-t="${esc(it.text)}">I already know this — remove</button></div><div class="row" style="justify-content:flex-end"><button class="btn main" data-act="pnext">Next ›</button></div>`;
+    return `<h1>Smart review</h1><p class="muted">${list.length} due today</p>${speakCard(it,{label:it.kind==="word"?"New word":"Sentence"})}<div class="row"><button class="btn small" data-act="knownreview" data-t="${esc(it.text)}">I already know this — remove</button></div>${stickyNext("Next ›",`<span class="navcount">${pr.i%list.length+1} of ${list.length}</span>`)}`;
   }
   if(pr.mode==="clinicmenu"){
     return `<h1>Accent workshop</h1><p class="muted">Short drills for the sounds Gujarati speakers find hardest.</p>${CLINIC.map(c=>{ const s=P.sounds[c.key]; const pct=s&&s.recent.length?Math.round(s.recent.reduce((a,b)=>a+b,0)/s.recent.length*100):null;
@@ -2132,7 +2140,7 @@ function vPractice(){
       return `<h1>${esc(c.name)}</h1><div class="card"><div class="praise">${pr.list.length} words done. Well done!</div><p class="gu">${pr.list.length} શબ્દો પૂરા. શાબાશ!</p><div class="row"><button class="btn main" data-act="clinicmore">10 more words</button><button class="btn" data-act="back">Back to sounds</button></div></div>`;
     }
     const it=pr.list[pr.i]; const isQ=c.key==="tone";
-    return `<h1>${esc(c.name)} <span class="gu small">${esc(c.gu)}</span></h1><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>${speakCard({text:it.s,gu:it.sgu},{label:`${isQ?"Question":"Word"} ${pr.i+1} of ${pr.list.length}`,kind:"clinic",sound:c.key,focus:isQ?null:it.w,focusGu:it.gu,vowel:c.key==="vowel",shadow:true})}<div class="row" style="justify-content:flex-end"><button class="btn main" data-act="pnext">Next ›</button></div>`;
+    return `<h1>${esc(c.name)} <span class="gu small">${esc(c.gu)}</span></h1><div class="tip">${esc(tip.en)}<div class="gu">${esc(tip.gu)}</div></div>${speakCard({text:it.s,gu:it.sgu},{label:`${isQ?"Question":"Word"} ${pr.i+1} of ${pr.list.length}`,kind:"clinic",sound:c.key,focus:isQ?null:it.w,focusGu:it.gu,vowel:c.key==="vowel",shadow:true})}${stickyNext(pr.i<pr.list.length-1?"Next word ›":"Finish ›",`<span class="navcount">${pr.i+1} of ${pr.list.length}</span>`)}`;
   }
   if(pr.mode==="build"){ return `<h1>Sentence builder</h1><p class="muted">${esc(U().title)}</p>`+lBuild(); }
   if(pr.mode==="buildmenu"){
@@ -2249,8 +2257,8 @@ document.addEventListener("click", e=>{
     case "step": setStep(+el.dataset.i); break;
     case "next": setStep(S.step+1); break;
     case "prev": setStep(S.step-1); break;
-    case "subnext": S.sub++; S.sp=null; render(); break;
-    case "subprev": S.sub=Math.max(0,S.sub-1); S.sp=null; render(); break;
+    case "subnext": S.sub++; S.sp=null; render(); window.scrollTo(0,0); break;
+    case "subprev": S.sub=Math.max(0,S.sub-1); S.sp=null; render(); window.scrollTo(0,0); break;
     case "finish": {
       const u=S.unit; const r=P.units[u.id]||(P.units[u.id]={});
       const first=!r.completed;
